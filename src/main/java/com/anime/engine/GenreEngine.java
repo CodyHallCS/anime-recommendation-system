@@ -55,6 +55,20 @@ public class GenreEngine {
 
         return genrePreferences;
     }
+    public double calculateGenreScore(
+            Anime anime, Map<String, Double> preferences) {
+        double totalScores = 0;
+
+        for (String genre : anime.getGenres()) {
+            totalScores += preferences.getOrDefault(genre, BASELINE);
+        }
+
+        double predictedScore = !anime.getGenres().isEmpty()
+                ? totalScores / anime.getGenres().size()
+                : BASELINE;
+
+        return predictedScore;
+    }
 
     public List<RecommendationResult> recommendAnime(
             List<UserRating> ratings, int topN) {
@@ -73,17 +87,11 @@ public class GenreEngine {
             if (ratedAnimeIds.contains(anime.getAnimeId())) {
                 continue;
             }
-            double totalScores = 0;
-            for (String genre : anime.getGenres()) {
-                totalScores += preferences.getOrDefault(genre, BASELINE);
-            }
-            double predictedScore = !anime.getGenres().isEmpty()
-                    ? totalScores / anime.getGenres().size()
-                    : BASELINE;
+            double predictedScore = calculateGenreScore(anime, preferences);
             recommendations.add(new RecommendationResult(anime, predictedScore));
-            recommendations.sort(Comparator.comparingDouble(RecommendationResult::score)
-                    .reversed());
         }
+        recommendations.sort(Comparator.comparingDouble(RecommendationResult::score)
+                .reversed());
         return recommendations.subList(0, Math.min(topN, recommendations.size()));
     }
 }

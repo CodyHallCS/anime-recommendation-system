@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Map;
 import com.anime.model.SimilarityResult;
 import com.anime.model.SimilarityResult;
+import com.anime.model.UserRating;
+
 import java.util.Comparator;
 
 import java.util.ArrayList;
@@ -67,4 +69,28 @@ public class SemanticEngine {
         similarity.sort(Comparator.comparingDouble(SimilarityResult::score).reversed());
         return similarity.subList(0, Math.min(topN, similarity.size()));
     }
+    public double calculateSemanticScore(int animeId, List<UserRating> ratings) {
+        double[] candidateEmbedding = animeEmbeddings.get(animeId);
+        if (candidateEmbedding == null){
+            return 0.0;
+        }
+        double weightedSum = 0;
+        double totalWeight = 0;
+
+        for (UserRating rating : ratings){
+            double[] ratedEmbedding = animeEmbeddings.get(rating.getAnimeId());
+            if (ratedEmbedding == null){
+                continue;
+            }
+            double weight = rating.getScore() - 7;
+            double similarity = cosineSimilarity(candidateEmbedding, ratedEmbedding);
+            weightedSum += similarity * weight;
+            totalWeight += Math.abs(weight);
+        }
+        if (totalWeight == 0){
+            return 0.0;
+        }
+        return weightedSum / totalWeight;
+    }
+
 }

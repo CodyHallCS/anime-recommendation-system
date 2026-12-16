@@ -1,17 +1,16 @@
 package com.anime;
 
 import com.anime.data.DataLoader;
+import com.anime.engine.GenreEngine;
+import com.anime.engine.HybridEngine;
+import com.anime.engine.SemanticEngine;
 import com.anime.model.Anime;
+import com.anime.model.RecommendationResult;
+import com.anime.model.UserRating;
 
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
-import java.util.Arrays;
-import com.anime.engine.SemanticEngine;
-import com.anime.model.RecommendationResult;
-import com.anime.model.SimilarityResult;
-import com.anime.model.UserRating;
-import com.anime.engine.GenreEngine;
 
 public class Main {
     public static void main(String[] args) throws IOException {
@@ -35,6 +34,9 @@ public class Main {
         );
 
         GenreEngine genreEngine = new GenreEngine(catalog);
+        SemanticEngine semanticEngine = new SemanticEngine(catalog, embeddings);
+        HybridEngine hybridEngine = new HybridEngine(
+                genreEngine, semanticEngine, catalog);
 
         Map<String, Double> preferences =
                 genreEngine.calculateGenrePreferences(ratings);
@@ -49,6 +51,16 @@ public class Main {
 
         for (RecommendationResult result : recommendations) {
             System.out.printf("%s - %.2f%n",
+                    result.anime().getTitle(),
+                    result.score());
+        }
+        System.out.println("\nTop 10 Hybrid Recommendations:");
+
+        List<RecommendationResult> hybridRecommendations =
+                hybridEngine.recommendAnime(ratings, 10);
+
+        for (RecommendationResult result : hybridRecommendations) {
+            System.out.printf("%-50s %.4f%n",
                     result.anime().getTitle(),
                     result.score());
         }
