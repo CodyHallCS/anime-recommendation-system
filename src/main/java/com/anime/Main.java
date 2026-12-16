@@ -8,7 +8,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Arrays;
 import com.anime.engine.SemanticEngine;
+import com.anime.model.RecommendationResult;
 import com.anime.model.SimilarityResult;
+import com.anime.model.UserRating;
+import com.anime.engine.GenreEngine;
 
 public class Main {
     public static void main(String[] args) throws IOException {
@@ -22,19 +25,30 @@ public class Main {
 
         System.out.println("Loaded " + embeddings.size() + " embeddings");
 
-        double[] vector = embeddings.get(1535);
+        List<UserRating> ratings = List.of(
+                new UserRating(16498, 10),  // Attack on Titan
+                new UserRating(1535, 9),    // Death Note
+                new UserRating(20, 8),      // Naruto
+                new UserRating(20665, 5),   // Your Lie in April
+                new UserRating(101922, 9),  // Demon Slayer
+                new UserRating(2167, 6)     // Clannad
+        );
 
-        System.out.println("Dimensions: " + vector.length);
-        System.out.println(Arrays.toString(vector));
+        GenreEngine genreEngine = new GenreEngine(catalog);
 
-        SemanticEngine engine = new SemanticEngine(catalog, embeddings);
+        Map<String, Double> preferences =
+                genreEngine.calculateGenrePreferences(ratings);
 
-        List<SimilarityResult> results = engine.findSimilarAnime(1535, 5);
+        for (String genre : preferences.keySet()) {
+            System.out.printf("%s: %.2f%n", genre, preferences.get(genre));
+        }
+        List<RecommendationResult> recommendations =
+                genreEngine.recommendAnime(ratings, 10);
 
-        System.out.println("\nAnime similar to Death Note:");
+        System.out.println("\nTop 10 Recommendations:");
 
-        for (SimilarityResult result : results) {
-            System.out.printf("%s: %.4f%n",
+        for (RecommendationResult result : recommendations) {
+            System.out.printf("%s - %.2f%n",
                     result.anime().getTitle(),
                     result.score());
         }
