@@ -1,10 +1,12 @@
 package com.anime;
 
 import com.anime.data.DataLoader;
+import com.anime.engine.EvaluationEngine;
 import com.anime.engine.GenreEngine;
 import com.anime.engine.HybridEngine;
 import com.anime.engine.SemanticEngine;
 import com.anime.model.Anime;
+import com.anime.model.EvaluationResult;
 import com.anime.model.RecommendationResult;
 import com.anime.model.UserRating;
 
@@ -64,5 +66,34 @@ public class Main {
                     result.anime().getTitle(),
                     result.score());
         }
+        EvaluationEngine evaluationEngine = new EvaluationEngine(
+                genreEngine, hybridEngine, catalog);
+
+        List<EvaluationResult> results = evaluationEngine.evaluateAll(ratings);
+
+        for (EvaluationResult result : results) {
+            System.out.println("Hidden Anime ID: " + result.animeId());
+            System.out.println("Genre Rank: " + result.genreRank());
+            System.out.println("Hybrid Rank: " + result.hybridRank());
+        }
+        System.out.println("\n--- Evaluation Metrics ---");
+
+        System.out.printf("Genre Hit Rate@5: %.2f%%%n",
+                evaluationEngine.calculateHitRate(results, 5, false) * 100);
+
+        System.out.printf("Hybrid Hit Rate@5: %.2f%%%n",
+                evaluationEngine.calculateHitRate(results, 5, true) * 100);
+
+        System.out.printf("Genre Hit Rate@10: %.2f%%%n",
+                evaluationEngine.calculateHitRate(results, 10, false) * 100);
+
+        System.out.printf("Hybrid Hit Rate@10: %.2f%%%n",
+                evaluationEngine.calculateHitRate(results, 10, true) * 100);
+
+        System.out.printf("Genre MRR: %.4f%n",
+                evaluationEngine.calculateMRR(results, false));
+
+        System.out.printf("Hybrid MRR: %.4f%n",
+                evaluationEngine.calculateMRR(results, true));
     }
 }
