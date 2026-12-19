@@ -37,3 +37,6 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+# Personal anime ratings
+src/main/resources/data/user_ratings.json

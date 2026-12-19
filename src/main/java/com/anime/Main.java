@@ -17,12 +17,16 @@ import java.util.Map;
 public class Main {
     public static void main(String[] args) throws IOException {
 
+        long start = System.nanoTime();
         List<Anime> catalog = DataLoader.loadAnimeCatalog();
+        long catalogTime = System.nanoTime() - start;
 
         System.out.println("Successfully loaded "
                 + catalog.size() + " anime!");
 
+        start = System.nanoTime();
         Map<Integer, double[]> embeddings = DataLoader.loadAnimeEmbeddings();
+        long embeddingTime = System.nanoTime() - start;
 
         System.out.println("Loaded " + embeddings.size() + " embeddings");
 
@@ -95,5 +99,61 @@ public class Main {
 
         System.out.printf("Hybrid MRR: %.4f%n",
                 evaluationEngine.calculateMRR(results, true));
+
+        System.out.println("\n--- First loads in this JVM (ms) ---");
+        System.out.printf("Catalog: %.3f%n", catalogTime / 1_000_000.0);
+        System.out.printf("Embeddings: %.3f%n", embeddingTime / 1_000_000.0);
+
+        System.out.println("\n--- Warm benchmark (ms): 5 warm-ups, 21 measured runs each ---");
+        System.out.printf("%-28s %10s %10s%n", "Operation", "Median", "Mean");
+        measure("Catalog reload", DataLoader::loadAnimeCatalog);
+        measure("Embedding reload", DataLoader::loadAnimeEmbeddings);
+        measure("Genre top 10", () -> genreEngine.recommendAnime(ratings, 10));
+        measure("Hybrid top 10", () -> hybridEngine.recommendAnime(ratings, 10));
+        measure("Full evaluation", () -> fullEvaluation(evaluationEngine, ratings));
+    }
+
+    // Keep a reference to each result so the JVM sees the work as observable.
+    private static volatile Object lastResult;
+
+    @FunctionalInterface
+    private interface Operation {
+        Object run() throws IOException;
+    }
+
+    private static void measure(String name, Operation operation) throws IOException {
+        // Warm up this operation before collecting samples.
+        for (int i = 0; i < 5; i++) {
+            lastResult = operation.run();
+        }
+
+        long[] samples = new long[21];
+        for (int i = 0; i < samples.length; i++) {
+            long start = System.nanoTime();
+            Object result = operation.run();
+            samples[i] = System.nanoTime() - start;
+            lastResult = result;
+        }
+        lastResult = null;
+
+        // With 21 sorted values, index 10 is the median.
+        java.util.Arrays.sort(samples);
+        double medianMs = samples[samples.length / 2] / 1_000_000.0;
+        double meanMs = java.util.Arrays.stream(samples).average().orElseThrow()
+                / 1_000_000.0;
+        System.out.printf("%-28s %10.3f %10.3f%n", name, medianMs, meanMs);
+    }
+
+    private static double[] fullEvaluation(EvaluationEngine engine,
+                                           List<UserRating> ratings) {
+        List<EvaluationResult> results = engine.evaluateAll(ratings);
+        return new double[] {
+                engine.calculateHitRate(results, 5, false),
+                engine.calculateHitRate(results, 5, true),
+                engine.calculateHitRate(results, 10, false),
+                engine.calculateHitRate(results, 10, true),
+                engine.calculateMRR(results, false),
+                engine.calculateMRR(results, true)
+        };
     }
 }
