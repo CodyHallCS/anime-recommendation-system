@@ -1,0 +1,168 @@
+[
+  {
+    "anime_id": 16498,
+    "title": "Attack on Titan",
+    "genres": [
+      "Action",
+      "Fantasy",
+      "Drama"
+    ],
+    "synopsis": "Giant creatures breach a walled city. A young survivor joins the military to defend the last human settlements and uncover the origin of the giants."
+  },
+  {
+    "anime_id": 20958,
+    "title": "Attack on Titan Season 2",
+    "genres": [
+      "Action",
+      "Fantasy",
+      "Mystery"
+    ],
+    "synopsis": "Soldiers investigate how giants slipped behind the walls protecting humanity. Suspicions turn toward members of their own regiment."
+  },
+  {
+    "anime_id": 101922,
+    "title": "Demon Slayer",
+    "genres": [
+      "Action",
+      "Fantasy"
+    ],
+    "synopsis": "After a demon attacks his family, a boy trains as a swordsman and searches for a way to turn his sister back into a human."
+  },
+  {
+    "anime_id": 113415,
+    "title": "Jujutsu Kaisen",
+    "genres": [
+      "Action",
+      "Supernatural"
+    ],
+    "synopsis": "A student swallows a cursed relic and enrolls in a school for sorcerers who fight deadly spirits."
+  },
+  {
+    "anime_id": 1535,
+    "title": "Death Note",
+    "genres": [
+      "Thriller",
+      "Mystery",
+      "Supernatural"
+    ],
+    "synopsis": "A student discovers a notebook that kills anyone whose name he writes in it. A detective tracks the string of mysterious deaths."
+  },
+  {
+    "anime_id": 21459,
+    "title": "My Hero Academia",
+    "genres": [
+      "Action",
+      "Comedy"
+    ],
+    "synopsis": "A powerless teenager inherits a superpower and enters a school where students train to rescue civilians and fight villains."
+  },
+  {
+    "anime_id": 21087,
+    "title": "One-Punch Man",
+    "genres": [
+      "Action",
+      "Comedy"
+    ],
+    "synopsis": "A superhero defeats every opponent with a single blow. Bored by easy victories, he joins a professional association of heroes."
+  },
+  {
+    "anime_id": 5114,
+    "title": "Fullmetal Alchemist Brotherhood",
+    "genres": [
+      "Fantasy",
+      "Adventure",
+      "Drama"
+    ],
+    "synopsis": "Two brothers search for a stone that might restore their bodies after a failed alchemy experiment. Their journey exposes a military conspiracy."
+  },
+  {
+    "anime_id": 20,
+    "title": "Naruto",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "synopsis": "A lonely young ninja trains with two teammates and dreams of leading the village that fears the spirit sealed inside him."
+  },
+  {
+    "anime_id": 1735,
+    "title": "Naruto Shippuden",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "synopsis": "A teenage ninja returns to his village after years of training. He sets out to bring back a missing teammate while a criminal group hunts him."
+  },
+  {
+    "anime_id": 21519,
+    "title": "Your Name",
+    "genres": [
+      "Romance",
+      "Fantasy"
+    ],
+    "synopsis": "Two teenagers living far apart wake up in each other's bodies and exchange notes to find out why their lives have become linked."
+  },
+  {
+    "anime_id": 20665,
+    "title": "Your Lie in April",
+    "genres": [
+      "Drama",
+      "Music"
+    ],
+    "synopsis": "A young pianist who stopped performing after a family loss meets a violinist who invites him back onto the concert stage."
+  },
+  {
+    "anime_id": 21234,
+    "title": "Erased",
+    "genres": [
+      "Thriller",
+      "Mystery"
+    ],
+    "synopsis": "A man travels back to his childhood and tries to prevent a series of murders by protecting a classmate."
+  },
+  {
+    "anime_id": 9253,
+    "title": "Steins Gate",
+    "genres": [
+      "Thriller",
+      "Sci-Fi"
+    ],
+    "synopsis": "An amateur scientist learns to send messages into the past and struggles to undo the deadly consequences of changing time."
+  },
+  {
+    "anime_id": 20464,
+    "title": "Haikyu!!",
+    "genres": [
+      "Sports",
+      "Comedy"
+    ],
+    "synopsis": "Two high school volleyball rivals join the same team and combine their talents to compete in national tournaments."
+  },
+  {
+    "anime_id": 140960,
+    "title": "Spy x Family",
+    "genres": [
+      "Comedy",
+      "Action"
+    ],
+    "synopsis": "A spy assembles a pretend family for a secret mission. His new daughter reads minds and his wife works as an assassin."
+  },
+  {
+    "anime_id": 101759,
+    "title": "The Promised Neverland",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "synopsis": "Children discover a terrifying secret about their orphanage and plan an escape under the watchful eye of their caretaker."
+  },
+  {
+    "anime_id": 21,
+    "title": "One Piece",
+    "genres": [
+      "Adventure",
+      "Fantasy"
+    ],
+    "synopsis": "A young pirate recruits a ship's crew and sails between strange islands in pursuit of a legendary treasure."
+  }
+]
