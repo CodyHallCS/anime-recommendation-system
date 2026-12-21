@@ -5,7 +5,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import com.anime.model.SimilarityResult;
-import com.anime.model.SimilarityResult;
 import com.anime.model.UserRating;
 
 import java.util.Comparator;
@@ -92,5 +91,4 @@ public class SemanticEngine {
         }
         return weightedSum / totalWeight;
     }
-
 }

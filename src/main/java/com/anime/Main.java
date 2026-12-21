@@ -30,14 +30,9 @@ public class Main {
 
         System.out.println("Loaded " + embeddings.size() + " embeddings");
 
-        List<UserRating> ratings = List.of(
-                new UserRating(16498, 10),  // Attack on Titan
-                new UserRating(1535, 9),    // Death Note
-                new UserRating(20, 8),      // Naruto
-                new UserRating(20665, 5),   // Your Lie in April
-                new UserRating(101922, 9),  // Demon Slayer
-                new UserRating(2167, 6)     // Clannad
-        );
+        List<UserRating> ratings = DataLoader.loadUserRatings();
+        System.out.println("Successfully loaded "
+                + ratings.size() + " user ratings!");
 
         GenreEngine genreEngine = new GenreEngine(catalog);
         SemanticEngine semanticEngine = new SemanticEngine(catalog, embeddings);

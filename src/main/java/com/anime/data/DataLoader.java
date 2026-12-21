@@ -12,6 +12,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.Map;
 import java.util.HashMap;
+import com.anime.model.UserRating;
 
 public class DataLoader {
 
@@ -71,5 +72,25 @@ public class DataLoader {
             return embeddings;
         }
 
+    }
+    public static List<UserRating> loadUserRatings() throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+
+        try (InputStream input = DataLoader.class.
+                getResourceAsStream("/data/user_ratings.json")){
+
+            if (input == null){
+                throw new IOException("File does not exist");
+            }
+            JsonNode root = mapper.readTree(input);
+            List<UserRating> ratings = new ArrayList<>();
+
+            for (JsonNode node : root) {
+                int animeId = node.get("anime_id").asInt();
+                int score = node.get("score").asInt();
+                ratings.add(new UserRating(animeId, score));
+            }
+            return ratings;
+        }
     }
 }
