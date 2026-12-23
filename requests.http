@@ -1,0 +1,100 @@
+POST http://localhost:8080/api/recommendations?topN=5
+Content-Type: application/json
+
+{
+  "ratings": [
+    {
+      "animeId": 16498,
+      "score": 10
+    },
+    {
+      "animeId": 1535,
+      "score": 9
+    },
+    {
+      "animeId": 20,
+      "score": 8
+    }
+  ]
+}
+### Test duplicate anime IDs
+POST http://localhost:8080/api/recommendations?topN=5
+Content-Type: application/json
+
+{
+  "ratings": [
+    {
+      "animeId": 16498,
+      "score": 10
+    },
+    {
+      "animeId": 16498,
+      "score": 8
+    }
+  ]
+}
+### Test invalid score
+POST http://localhost:8080/api/recommendations?topN=5
+Content-Type: application/json
+
+{
+  "ratings": [
+    {
+      "animeId": 16498,
+      "score": 0
+    }
+  ]
+}
+### Test unknown anime ID
+POST http://localhost:8080/api/recommendations?topN=5
+Content-Type: application/json
+
+{
+  "ratings": [
+    {
+      "animeId": 999999999,
+      "score": 8
+    }
+  ]
+}
+### Test empty ratings
+POST http://localhost:8080/api/recommendations?topN=5
+Content-Type: application/json
+
+{
+  "ratings": []
+}
+### Test missing ratings
+POST http://localhost:8080/api/recommendations?topN=5
+Content-Type: application/json
+
+{}
+### Test topN below minimum
+POST http://localhost:8080/api/recommendations?topN=0
+Content-Type: application/json
+
+{
+  "ratings": [
+    {"animeId": 16498, "score": 10}
+  ]
+}
+### Test topN above maximum
+POST http://localhost:8080/api/recommendations?topN=101
+Content-Type: application/json
+
+{
+  "ratings": [
+    {"animeId": 16498, "score": 10}
+  ]
+}
+### Test identical scores with different anime IDs
+POST http://localhost:8080/api/recommendations?topN=5
+Content-Type: application/json
+
+{
+  "ratings": [
+    {"animeId": 16498, "score": 10},
+    {"animeId": 1535, "score": 10},
+    {"animeId": 20, "score": 10}
+  ]
+}
