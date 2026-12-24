@@ -1,10 +1,8 @@
 package com.anime.service;
 
-import com.anime.data.DataLoader;
 import com.anime.model.Anime;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
 import java.util.*;
 
 @Service
@@ -13,11 +11,11 @@ public class AnimeService {
     private final List<Anime> animeCatalog;
     private final Map<Integer, Anime> animeById;
 
-    public AnimeService() throws IOException {
-        this.animeCatalog = List.copyOf(DataLoader.loadAnimeCatalog());
+    public AnimeService(RecommendationDataService dataService) {
+        this.animeCatalog = List.copyOf(dataService.loadAnimeCatalog());
         this.animeById = new HashMap<>();
 
-        for (Anime anime : animeCatalog){
+        for (Anime anime : animeCatalog) {
             animeById.put(anime.getAnimeId(), anime);
         }
     }
