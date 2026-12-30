@@ -40,3 +40,12 @@ build/
 
 # Personal anime ratings
 src/main/resources/data/user_ratings.json
+# IntelliJ configuration
+.idea/
+
+# Environment variables
+.env
+.env.*
+
+# Windows
+Thumbs.db
