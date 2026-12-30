@@ -98,3 +98,88 @@ Content-Type: application/json
     {"animeId": 20, "score": 10}
   ]
 }
+### Create a new user
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "username": "test_user_01"
+}
+### Duplicate username
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "username": "test_user_01"
+}
+### Empty username
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "username": ""
+}
+### Username too long
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "username": "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz"
+}
+### Create rating
+PUT http://localhost:8080/users/6/ratings/16498
+Content-Type: application/json
+
+{
+  "score": 10
+}
+### Update rating
+PUT http://localhost:8080/users/6/ratings/16498
+Content-Type: application/json
+
+{
+  "score": 8
+}
+### Invalid score
+PUT http://localhost:8080/users/6/ratings/16498
+Content-Type: application/json
+
+{
+  "score": 15
+}
+### Missing score
+PUT http://localhost:8080/users/6/ratings/16498
+Content-Type: application/json
+
+{
+}
+### Retrieve test user's ratings
+GET http://localhost:8080/users/6/ratings
+
+### Retrieve personal ratings
+GET http://localhost:8080/users/5/ratings
+
+### Retrieve nonexistent user's ratings
+GET http://localhost:8080/users/999999/ratings
+### Delete test user's rating
+DELETE http://localhost:8080/users/6/ratings/16498
+
+### Attempt to delete the same rating
+DELETE http://localhost:8080/users/6/ratings/16498
+
+### Verify ratings are empty
+GET http://localhost:8080/users/6/ratings
+### Personal recommendations
+GET http://localhost:8080/users/5/recommendations?topN=10
+
+### Request only 5 recommendations
+GET http://localhost:8080/users/5/recommendations?topN=5
+
+### User with no ratings
+GET http://localhost:8080/users/6/recommendations
+
+### Nonexistent user
+GET http://localhost:8080/users/999999/recommendations
+
+### Invalid topN
+GET http://localhost:8080/users/5/recommendations?topN=101
