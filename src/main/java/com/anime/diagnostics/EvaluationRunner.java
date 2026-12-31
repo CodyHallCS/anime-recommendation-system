@@ -1,4 +1,4 @@
-package com.anime;
+package com.anime.diagnostics;
 
 import com.anime.data.DataLoader;
 import com.anime.engine.EvaluationEngine;
@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-public class Main {
+public class EvaluationRunner {
     public static void main(String[] args) throws IOException {
 
         long start = System.nanoTime();

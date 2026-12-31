@@ -4,7 +4,6 @@ import com.anime.entity.UserEntity;
 import com.anime.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -45,11 +44,6 @@ public class UserService {
     }
     @Transactional(readOnly = true)
     public List<UserEntity> getAllUsers() {
-
-        List<UserEntity> users = new ArrayList<>();
-
-        userRepository.findAll().forEach(users::add);
-
-        return users;
+        return userRepository.findAll();
     }
 }

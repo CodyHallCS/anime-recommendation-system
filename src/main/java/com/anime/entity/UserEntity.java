@@ -10,7 +10,7 @@ public class UserEntity {
     @Column(name = "user_id")
     private Long userId;
 
-    @Column(nullable = false, length = 50)
+    @Column(nullable = false, unique = true, length = 50)
     private String username;
 
     protected UserEntity() {}

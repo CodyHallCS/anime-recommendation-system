@@ -23,7 +23,7 @@ For example, the included demo returns these matches for Attack on Titan.
 | 2 | Demon Slayer | 0.2844 |
 | 3 | The Promised Neverland | 0.2573 |
 
-In IntelliJ, open the Maven project and run `com.anime.AnimeApplication` to start the API. Run `com.anime.Main` separately to print the hybrid ranking, evaluation metrics and timings. Both use the included demo data. No database, Python runtime or API key is required.
+In IntelliJ, open the Maven project and run `com.anime.AnimeApplication` to start the API. Run `com.anime.diagnostics.EvaluationRunner` separately to print the hybrid ranking, evaluation metrics and timings. Both use the included demo data. No database, Python runtime or API key is required.
 
 ## API
 
@@ -46,7 +46,7 @@ The API loads the catalog and embeddings once at startup. A hash map indexes tit
 
 The development catalog contained 2,000 titles. This public snapshot includes 18 titles, original short descriptions and five illustrative ratings. It omits personal viewing history and the bulk data export. The included embeddings were generated with [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) using attention-mask mean pooling and L2 normalization.
 
-To experiment, change a score from 1 to 10 in `src/main/resources/data/sample_ratings.json` and rerun `Main`. Use one entry per catalog ID. Compare the two top-ten lists and check that rated titles never appear.
+To experiment, change a score from 1 to 10 in `src/main/resources/data/sample_ratings.json` and rerun `EvaluationRunner`. Use one entry per catalog ID. Compare the two top-ten lists and check that rated titles never appear.
 
 ## Testing and limitations
 

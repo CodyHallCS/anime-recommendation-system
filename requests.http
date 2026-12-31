@@ -1,3 +1,13 @@
+@baseUrl = http://localhost:8080
+
+# Set these after creating or retrieving the corresponding users.
+@demoUserId = REPLACE_WITH_DEMO_USER_ID
+@testUserId = REPLACE_WITH_TEST_USER_ID
+
+### Retrieve all users
+GET {{baseUrl}}/users
+
+###
 POST http://localhost:8080/api/recommendations?topN=5
 Content-Type: application/json
 
@@ -127,59 +137,59 @@ Content-Type: application/json
   "username": "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz"
 }
 ### Create rating
-PUT http://localhost:8080/users/6/ratings/16498
+PUT {{baseUrl}}/users/{{testUserId}}/ratings/16498
 Content-Type: application/json
 
 {
   "score": 10
 }
 ### Update rating
-PUT http://localhost:8080/users/6/ratings/16498
+PUT {{baseUrl}}/users/{{testUserId}}/ratings/16498
 Content-Type: application/json
 
 {
   "score": 8
 }
 ### Invalid score
-PUT http://localhost:8080/users/6/ratings/16498
+PUT {{baseUrl}}/users/{{testUserId}}/ratings/16498
 Content-Type: application/json
 
 {
   "score": 15
 }
 ### Missing score
-PUT http://localhost:8080/users/6/ratings/16498
+PUT {{baseUrl}}/users/{{testUserId}}/ratings/16498
 Content-Type: application/json
 
 {
 }
 ### Retrieve test user's ratings
-GET http://localhost:8080/users/6/ratings
+GET {{baseUrl}}/users/{{testUserId}}/ratings
 
-### Retrieve personal ratings
-GET http://localhost:8080/users/5/ratings
+### Retrieve demo user ratings
+GET {{baseUrl}}/users/{{demoUserId}}/ratings
 
 ### Retrieve nonexistent user's ratings
 GET http://localhost:8080/users/999999/ratings
 ### Delete test user's rating
-DELETE http://localhost:8080/users/6/ratings/16498
+DELETE {{baseUrl}}/users/{{testUserId}}/ratings/16498
 
 ### Attempt to delete the same rating
-DELETE http://localhost:8080/users/6/ratings/16498
+DELETE {{baseUrl}}/users/{{testUserId}}/ratings/16498
 
 ### Verify ratings are empty
-GET http://localhost:8080/users/6/ratings
-### Personal recommendations
-GET http://localhost:8080/users/5/recommendations?topN=10
+GET {{baseUrl}}/users/{{testUserId}}/ratings
+### Demo user recommendations
+GET {{baseUrl}}/users/{{demoUserId}}/recommendations?topN=10
 
 ### Request only 5 recommendations
-GET http://localhost:8080/users/5/recommendations?topN=5
+GET {{baseUrl}}/users/{{demoUserId}}/recommendations?topN=5
 
 ### User with no ratings
-GET http://localhost:8080/users/6/recommendations
+GET {{baseUrl}}/users/{{testUserId}}/recommendations
 
 ### Nonexistent user
 GET http://localhost:8080/users/999999/recommendations
 
 ### Invalid topN
-GET http://localhost:8080/users/5/recommendations?topN=101
+GET {{baseUrl}}/users/{{demoUserId}}/recommendations?topN=101

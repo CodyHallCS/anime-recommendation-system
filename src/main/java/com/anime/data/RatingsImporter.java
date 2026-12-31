@@ -15,8 +15,7 @@ import java.util.Map;
 @Component
 @Profile("import-ratings")
 public class RatingsImporter implements CommandLineRunner {
-    private static final String USERNAME = "cody_personal";
-    private static final int EXPECTED = 164;
+    private static final String USERNAME = "DemoUser";
     private final UserRepository users;
     private final RatingRepository ratings;
 
@@ -36,8 +35,8 @@ public class RatingsImporter implements CommandLineRunner {
                 throw new IllegalArgumentException("Invalid or duplicate rating for anime " + id);
             }
         }
-        if (scores.size() != EXPECTED) {
-            throw new IllegalStateException("Expected " + EXPECTED + " ratings, found " + scores.size());
+        if (scores.isEmpty()) {
+            throw new IllegalStateException("No sample ratings found");
         }
 
         var existing = users.findByUsername(USERNAME);

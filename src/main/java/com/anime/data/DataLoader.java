@@ -77,10 +77,10 @@ public class DataLoader {
         ObjectMapper mapper = new ObjectMapper();
 
         try (InputStream input = DataLoader.class.
-                getResourceAsStream("/data/user_ratings.json")){
+                getResourceAsStream("/data/sample_ratings.json")){
 
             if (input == null){
-                throw new IOException("File does not exist");
+                throw new IOException("Sample ratings file not found");
             }
             JsonNode root = mapper.readTree(input);
             List<UserRating> ratings = new ArrayList<>();

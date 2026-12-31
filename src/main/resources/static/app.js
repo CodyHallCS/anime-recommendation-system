@@ -11,6 +11,7 @@ let currentPage = "discover";
 let animeCatalog = null;
 let homeAnime = null;
 let latestRequest = 0;
+const coverCache = new Map();
 
 async function loadAnime(title = "") {
     const requestId = ++latestRequest;
@@ -68,9 +69,9 @@ searchInput.addEventListener("input", () => {
     }
 });
 
-searchInput.addEventListener("input", () => {
-    if (!searchInput.value.trim()) {
-        loadAnime();
+searchInput.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.isComposing) {
+        searchAnime(event);
     }
 });
 async function loadCoverImages(animeList, images) {
@@ -87,7 +88,19 @@ async function loadCoverImages(animeList, images) {
         }
     `;
 
-    const ids = animeList.map(anime => anime.animeId);
+    const ids = [];
+
+    animeList.forEach(anime => {
+        const id = anime.animeId;
+
+        if (coverCache.has(id)) {
+            images.get(id).src = coverCache.get(id);
+        } else {
+            ids.push(id);
+        }
+    });
+
+    if (ids.length === 0) return;
 
     for (let i = 0; i < ids.length; i += 50) {
         const batch = ids.slice(i, i + 50);
@@ -115,6 +128,7 @@ async function loadCoverImages(animeList, images) {
                 const image = images.get(anime.id);
 
                 if (image && anime.coverImage?.large) {
+                    coverCache.set(anime.id, anime.coverImage.large);
                     image.src = anime.coverImage.large;
                 }
             });
@@ -305,7 +319,22 @@ const confirmUser = document.getElementById("confirm-user");
 const createUser = document.getElementById("create-user");
 const usernameInput = document.getElementById("username-input");
 
-let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+let currentUser = null;
+
+try {
+    const savedUser = JSON.parse(
+        localStorage.getItem("currentUser")
+    );
+
+    if (savedUser &&
+        Number.isInteger(savedUser.userId) &&
+        typeof savedUser.username === "string") {
+
+        currentUser = savedUser;
+    }
+} catch (error) {
+    console.error("Unable to restore user:", error);
+}
 let userRatings = new Map();
 
 function selectUser(user) {
