@@ -15,12 +15,20 @@
         <h1 class="logo">Anime<span>Match</span></h1>
 
         <div class="nav-links">
-            <button class="active">Discover</button>
-            <button>My Ratings</button>
-            <button>Recommendations</button>
+            <button id="discover-button" class="active">
+                Discover
+            </button>
+
+            <button id="ratings-button">
+                My Ratings
+            </button>
+
+            <button id="recommendations-button">
+                Recommendations
+            </button>
         </div>
 
-        <button class="user-button">Select User</button>
+        <button class="user-button" id="user-button">Select User</button>
     </nav>
 </header>
 
@@ -47,13 +55,41 @@
     </section>
 
     <section class="catalog">
-        <h3>Explore Anime</h3>
+        <h3 id="catalog-title">Explore Anime</h3>
 
         <div id="anime-grid" class="anime-grid">
         </div>
     </section>
 
 </main>
+<dialog id="user-dialog">
 
+    <h2>Select User</h2>
+
+    <select id="user-select">
+        <option value="">Choose a user</option>
+    </select>
+
+    <button id="confirm-user">Select User</button>
+
+    <hr>
+
+    <h3>Create New User</h3>
+
+    <input
+            type="text"
+            id="username-input"
+            placeholder="Enter username"
+            maxlength="50"
+            aria-label="Username"
+    >
+
+    <button id="create-user">Create User</button>
+
+    <p id="user-message"></p>
+
+    <button id="close-dialog">Close</button>
+
+</dialog>
 </body>
 </html>

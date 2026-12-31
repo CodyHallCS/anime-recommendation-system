@@ -210,3 +210,151 @@ main {
     border-radius: 10px;
     margin-bottom: 16px;
 }
+
+#user-dialog {
+    margin: auto;
+    width: 400px;
+    max-width: 90%;
+    padding: 32px;
+    background-color: #191925;
+    color: #f5f5fa;
+    border: 1px solid #343448;
+    border-radius: 16px;
+}
+
+#user-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+#user-dialog h2,
+#user-dialog h3 {
+    margin-bottom: 20px;
+}
+
+#user-dialog input,
+#user-dialog select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 16px;
+    background-color: #242437;
+    color: white;
+    border: 1px solid #41415a;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#user-dialog button {
+    width: 100%;
+    padding: 14px;
+    background-color: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#user-dialog button:hover {
+    background-color: #6d28d9;
+}
+
+#user-dialog hr {
+    margin: 24px 0;
+    border: none;
+    border-top: 1px solid #343448;
+}
+
+#user-dialog #close-dialog {
+    background-color: #343448;
+    margin-top: 16px;
+}
+
+#user-message {
+    color: #f87171;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.anime-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.rating-container {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.rating-select {
+    flex: 1;
+    padding: 10px;
+    background-color: #242437;
+    color: white;
+    border: 1px solid #41415a;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.rate-button {
+    flex: 1;
+    padding: 10px;
+    background-color: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rate-button:hover {
+    background-color: #6d28d9;
+}
+
+.rating-message {
+    min-height: 20px;
+    margin-top: 8px;
+    font-size: 13px;
+    text-align: center;
+}
+.remove-button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    background-color: transparent;
+    color: #f87171;
+    border: 1px solid #7f3038;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.remove-button:hover {
+    background-color: #7f3038;
+    color: white;
+}
+
+.similar-button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background-color: #29233d;
+    color: #b9a1ff;
+    border: 1px solid #574183;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.similar-button:hover {
+    background-color: #40305e;
+}

@@ -7,6 +7,7 @@ import com.anime.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
 @RestController
 @RequestMapping("/users")
@@ -45,5 +46,16 @@ public class UserController {
                     .status(HttpStatus.CONFLICT)
                     .body(e.getMessage());
         }
+    }
+    @GetMapping
+    public List<UserResponse> getAllUsers() {
+
+        return userService.getAllUsers()
+                .stream()
+                .map(user -> new UserResponse(
+                        user.getUserId(),
+                        user.getUsername()
+                ))
+                .toList();
     }
 }
