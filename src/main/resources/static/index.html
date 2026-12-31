@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeMatch</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <h1 class="logo">Anime<span>Match</span></h1>
+
+        <div class="nav-links">
+            <button class="active">Discover</button>
+            <button>My Ratings</button>
+            <button>Recommendations</button>
+        </div>
+
+        <button class="user-button">Select User</button>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <h2>Discover your next <span>favorite anime.</span></h2>
+
+        <p>
+            Personalized recommendations based on your
+            ratings, genre preferences, and story similarity.
+        </p>
+
+        <div class="search-container">
+            <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search for an anime..."
+                    aria-label="Search anime"
+            >
+
+            <button id="search-button">Search</button>
+        </div>
+    </section>
+
+    <section class="catalog">
+        <h3>Explore Anime</h3>
+
+        <div id="anime-grid" class="anime-grid">
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>
